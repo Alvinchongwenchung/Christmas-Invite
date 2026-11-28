@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Cozy Christmas Note for You 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <audio id="bg-music" src="ChristmasSong.mp3" loop preload="auto"></audio>
+
+  <!-- Fairy Lights Header -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb b1"></span>
+    <span class="bulb b2"></span>
+    <span class="bulb b3"></span>
+    <span class="bulb b4"></span>
+    <span class="bulb b1"></span>
+    <span class="bulb b2"></span>
+    <span class="bulb b3"></span>
+    <span class="bulb b4"></span>
+    <span class="bulb b1"></span>
+    <span class="bulb b2"></span>
+  </div>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle music" title="Toggle Music Box">
+    <span id="music-icon">🔇</span>
+    <span id="music-label">Music Off</span>
+  </button>
+
+  <!-- SCREEN 1: Wax Seal Intro (Unlocks browser audio on tap) -->
+  <main id="intro-screen" class="screen active">
+    <div class="envelope-card">
+      <div class="soot-group" aria-hidden="true">
+        <div class="soot-sprite s1"><span class="eye"></span><span class="eye"></span></div>
+        <div class="soot-sprite s2"><span class="eye"></span><span class="eye"></span></div>
+      </div>
+
+      <p class="eyebrow">Special Delivery from the Forest</p>
+      <h1 class="title">A Little Christmas Note</h1>
+      <p class="subtitle">Tap the Totoro wax seal to open your letter &amp; start the music</p>
+
+      <button id="open-seal-btn" class="wax-seal" aria-label="Open Christmas Letter">
+        <svg viewBox="0 0 120 120" class="seal-svg">
+          <circle cx="60" cy="60" r="54" fill="#c93b3b" />
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#f29b9b" stroke-width="2" stroke-dasharray="4 3" />
+          <!-- Mini Totoro silhouette -->
+          <path d="M46 28 L43 16 L51 25 Z" fill="#fce8d5" />
+          <path d="M74 28 L77 16 L69 25 Z" fill="#fce8d5" />
+          <ellipse cx="60" cy="62" rx="24" ry="28" fill="#fce8d5" />
+          <circle cx="51" cy="48" r="3" fill="#c93b3b" />
+          <circle cx="69" cy="48" r="3" fill="#c93b3b" />
+          <ellipse cx="60" cy="51" rx="3.5" ry="2" fill="#c93b3b" />
+          <ellipse cx="60" cy="68" rx="16" ry="15" fill="#c93b3b" opacity="0.2" />
+          <path d="M51 64 Q54 61 57 64 M63 64 Q66 61 69 64 M56 71 Q60 68 64 71" stroke="#c93b3b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </svg>
+        <span class="seal-text">Open Letter</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: The Confession & Playful Yes/No -->
+  <section id="question-screen" class="screen hidden">
+    <div class="card main-card">
+      <!-- Totoro Santa Illustration -->
+      <div class="totoro-stage">
+        <div id="speech-bubble" class="speech-bubble">Merry Christmas! 🎄</div>
+        <svg viewBox="0 0 240 230" class="totoro-svg" aria-label="Totoro wearing a Santa hat">
+          <!-- Shadow -->
+          <ellipse cx="120" cy="215" rx="68" ry="10" fill="rgba(15, 28, 22, 0.45)" />
+          <!-- Ears -->
+          <path d="M84 68 L76 34 L96 62 Z" fill="#6b7a78" />
+          <path d="M156 68 L164 34 L144 62 Z" fill="#6b7a78" />
+          <!-- Body -->
+          <ellipse cx="120" cy="142" rx="66" ry="74" fill="#6b7a78" />
+          <!-- Arms -->
+          <ellipse cx="56" cy="145" rx="14" ry="30" transform="rotate(14 56 145)" fill="#6b7a78" />
+          <ellipse cx="184" cy="145" rx="14" ry="30" transform="rotate(-14 184 145)" fill="#6b7a78" />
+          <!-- Belly -->
+          <ellipse cx="120" cy="154" rx="48" ry="48" fill="#efe6d5" />
+          <!-- Belly Chevrons -->
+          <path d="M94 138 Q101 131 108 138" stroke="#6b7a78" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M113 135 Q120 128 127 135" stroke="#6b7a78" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M132 138 Q139 131 146 138" stroke="#6b7a78" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M102 153 Q109 146 116 153" stroke="#6b7a78" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M124 153 Q131 146 138 153" stroke="#6b7a78" stroke-width="4" fill="none" stroke-linecap="round" />
+          <!-- Eyes -->
+          <circle cx="96" cy="96" r="9" fill="#ffffff" />
+          <circle cx="97" cy="96" r="4" fill="#1e2422" />
+          <circle cx="144" cy="96" r="9" fill="#ffffff" />
+          <circle cx="143" cy="96" r="4" fill="#1e2422" />
+          <!-- Nose & Whiskers -->
+          <ellipse cx="120" cy="102" rx="6" ry="3.5" fill="#2b3330" />
+          <line x1="56" y1="102" x2="80" y2="105" stroke="#2b3330" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="54" y1="111" x2="80" y2="111" stroke="#2b3330" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="160" y1="105" x2="184" y2="102" stroke="#2b3330" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="160" y1="111" x2="186" y2="111" stroke="#2b3330" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Santa Hat -->
+          <path d="M88 74 C95 36, 145 36, 152 74 Z" fill="#d9383a" />
+          <path d="M145 55 Q172 62 174 82" stroke="#d9383a" stroke-width="14" stroke-linecap="round" fill="none" />
+          <circle cx="175" cy="84" r="9" fill="#ffffff" />
+          <rect x="84" y="68" width="72" height="14" rx="7" fill="#ffffff" />
+          <!-- Mini Wrapped Gift -->
+          <rect x="103" y="168" width="34" height="30" rx="5" fill="#d9383a" />
+          <rect x="117" y="168" width="6" height="30" fill="#f7c948" />
+          <rect x="103" y="180" width="34" height="6" fill="#f7c948" />
+          <path d="M120 168 C112 158, 106 164, 118 168 C128 164, 128 158, 120 168" fill="#f7c948" />
+        </svg>
+      </div>
+
+      <h2 id="greeting-heading" class="card-heading">Hey there,</h2>
+      <p id="confession-message" class="letter-body"></p>
+      <h3 id="big-question" class="big-question"></h3>
+
+      <!-- Button Arena -->
+      <div id="button-arena" class="button-arena">
+        <button id="yes-btn" class="btn btn-yes">Yes! 🎄</button>
+        <button id="no-btn" class="btn btn-no">No</button>
+      </div>
+
+      <!-- Extra Pleading Buttons Spawn Here -->
+      <div id="extra-buttons" class="extra-buttons"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: Activity Picker & Email Sender -->
+  <section id="activities-screen" class="screen hidden">
+    <div class="card main-card">
+      <div class="celebration-badge">🎉 Yay! It's a Christmas Date! 🎉</div>
+      <h2 class="card-heading">What sounds most fun to you?</h2>
+      <p class="subtitle-dark">Pick as many cozy activities as you want (or add your own idea below):</p>
+
+      <div id="activity-grid" class="activity-grid"></div>
+
+      <div class="custom-note-box">
+        <label for="custom-idea">Any other ideas, favorite snacks, or days that work best?</label>
+        <textarea id="custom-idea" rows="3" placeholder="e.g., Let's get matcha first! Dec 24 or 25 works great for me..."></textarea>
+      </div>
+
+      <button id="send-answer-btn" class="btn btn-yes btn-full">Send My Answer! 💌</button>
+      <p id="send-status" class="send-status"></p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
